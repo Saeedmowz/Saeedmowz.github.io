@@ -1,4 +1,4 @@
-# Saeed — Cybersecurity & Software Engineering
+# Cybersecurity & Software Engineering
 
 Personal portfolio showcasing security tooling, software projects, and technical work.
 
