@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Saeed — Cybersecurity Student &amp; Developer</title>
-<meta name="description" content="Cybersecurity student and developer building network security tooling — intrusion detection, vulnerability assessment, and security automation.">
+<meta name="description" content="Cybersecurity student and developer building network security tooling — intrusion detection, incident investigation, vulnerability assessment, and security automation.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
@@ -17,6 +17,7 @@
   <a href="#top" class="nav-brand">Saeed</a>
   <div class="nav-links" id="nav-links">
     <a href="#projects">Projects</a>
+    <a href="#blackveil">BlackVeil</a>
     <a href="#argus">Argus</a>
     <a href="#skills">Skills</a>
     <a href="#about">About</a>
@@ -47,8 +48,8 @@
         security and vulnerability assessment automation.
       </p>
       <div class="hero-actions">
-        <a href="#argus" class="btn btn-primary">
-          Explore Argus
+        <a href="#blackveil" class="btn btn-primary">
+          Explore BlackVeil
           <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </a>
         <a href="https://github.com/Saeedmowz" target="_blank" rel="noopener" class="btn btn-ghost">View GitHub</a>
@@ -69,12 +70,51 @@
 <section class="section" id="projects">
   <div class="section-inner">
     <p class="section-eyebrow reveal">Featured Work</p>
-    <h2 class="section-title reveal">Two systems, two different problems.</h2>
+    <h2 class="section-title reveal">Three systems, three different problems.</h2>
     <p class="section-lead reveal">
       Each project mirrors a real category of security tooling — not a simplified classroom version of it.
     </p>
 
     <div class="project-grid">
+
+      <article class="project-card project-card-featured project-card-blackveil reveal" id="blackveil">
+        <div class="blackveil-copy">
+          <div class="project-card-top">
+            <div class="project-card-badges">
+              <span class="badge badge-status">Flagship</span>
+              <span class="badge badge-complexity">Complex</span>
+            </div>
+            <span class="project-card-mono">v1.0</span>
+          </div>
+          <h3 class="project-card-title">BlackVeil</h3>
+          <p class="project-card-desc">
+            A security incident investigation workbench that turns normalized telemetry into
+            correlated investigations, prioritizes suspicious activity and preserves
+            evidence in a verifiable SHA-256 hash chain.
+          </p>
+          <ul class="project-card-features">
+            <li>Five time-window and event-based detection rules with risk scoring</li>
+            <li>Chronological incident replay, source-event search and JSON evidence export</li>
+            <li>24 passing automated backend tests; a read-only demo with 448 synthetic events</li>
+          </ul>
+          <ul class="project-card-tags">
+            <li>Python</li><li>SQLite</li><li>JavaScript</li><li>Docker</li><li>GitHub Actions</li>
+          </ul>
+          <div class="project-card-actions">
+            <a href="https://saeedmowz.github.io/BlackVeil/" target="_blank" rel="noopener" class="link-arrow">
+              Live demo <svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M4 12L12 4M12 4H5M12 4V11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+            <a href="https://github.com/Saeedmowz/BlackVeil" target="_blank" rel="noopener" class="link-arrow link-arrow-dim">View source</a>
+          </div>
+        </div>
+        <div class="blackveil-visual">
+          <button class="card-shot" data-lightbox="blackveil" data-index="0" aria-label="Expand BlackVeil dashboard screenshot">
+            <img src="assets/blackveil/dashboard.jpg" alt="BlackVeil overview showing 448 events, four correlated investigations, rule matches, event volume and evidence integrity" width="1348" height="1111" loading="lazy">
+            <span class="card-shot-expand">Expand ⤢</span>
+          </button>
+          <p class="blackveil-caption">Actual dashboard · Synthetic demo dataset</p>
+        </div>
+      </article>
 
       <article class="project-card project-card-featured reveal">
         <div class="project-card-top">
@@ -168,7 +208,7 @@
       <div class="skill-group reveal">
         <h3>Backend &amp; Tools</h3>
         <ul class="tag-list">
-          <li>Flask</li><li>Scapy</li><li>Git</li><li>Pytest</li><li>REST APIs</li>
+          <li>Flask</li><li>Scapy</li><li>Git</li><li>Pytest</li><li>REST APIs</li><li>SQLite</li><li>Docker</li>
         </ul>
       </div>
       <div class="skill-group reveal">

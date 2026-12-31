@@ -61,6 +61,9 @@
 
 // ---------- Lightbox ----------
 const LIGHTBOX_DATA = {
+  blackveil: [
+    { src: "assets/blackveil/dashboard.jpg", caption: "BlackVeil — incident workbench (synthetic demo)" },
+  ],
   argus: [
     { src: "assets/argus/dashboard-demo-alerts.png", caption: "Argus — live dashboard (demo mode)" },
     { src: "assets/argus/cli-demo-mode.png", caption: "Argus — launching demo mode" },
@@ -93,6 +96,9 @@ function renderLightbox() {
   lightboxImg.src = item.src;
   lightboxImg.alt = item.caption;
   lightboxCaption.textContent = item.caption;
+  const multiple = LIGHTBOX_DATA[currentGroup].length > 1;
+  document.getElementById("lightbox-prev").hidden = !multiple;
+  document.getElementById("lightbox-next").hidden = !multiple;
 }
 
 function closeLightbox() {

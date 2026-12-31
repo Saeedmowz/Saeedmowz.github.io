@@ -634,6 +634,27 @@ code {
 
 .case-study-cta { margin-top: 40px; }
 
+/* BlackVeil uses the existing card design with more room for the dashboard. */
+.project-card-blackveil {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr);
+  gap: 30px;
+  align-items: center;
+  scroll-margin-top: 90px;
+}
+.blackveil-copy { display: flex; flex-direction: column; min-width: 0; }
+.blackveil-copy .project-card-title { font-size: 1.8rem; }
+.blackveil-visual { min-width: 0; }
+.blackveil-visual .card-shot { margin-bottom: 8px; }
+.blackveil-caption {
+  font: .72rem var(--mono);
+  color: var(--text-faint);
+  text-align: right;
+}
+.project-card-blackveil .project-card-actions { flex-wrap: wrap; }
+.lightbox-nav[hidden] { display: none; }
+
 /* ============================================================
    Screenshot components
    ============================================================ */
@@ -832,6 +853,7 @@ code {
   .hero { padding: 140px 24px 80px; }
   .section { padding: 72px 24px; }
   .project-grid { grid-template-columns: 1fr; }
+  .project-card-blackveil { grid-template-columns: 1fr; gap: 24px; }
   .skills-grid { grid-template-columns: repeat(2, 1fr); }
   .feature-grid { grid-template-columns: repeat(2, 1fr); }
   .pipeline { flex-direction: column; }
@@ -858,7 +880,7 @@ code {
     transition: max-height 0.3s ease;
     z-index: 99;
   }
-  .nav-links.is-open { max-height: 320px; }
+  .nav-links.is-open { max-height: 400px; }
   .nav-links a {
     width: 100%;
     padding: 16px 24px;
