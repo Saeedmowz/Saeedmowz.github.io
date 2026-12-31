@@ -17,7 +17,7 @@
   <a href="#top" class="nav-brand">Saeed</a>
   <div class="nav-links" id="nav-links">
     <a href="#projects">Projects</a>
-    <a href="#blackveil">BlackVeil</a>
+    <a href="#blackveil-case">BlackVeil</a>
     <a href="#argus">Argus</a>
     <a href="#skills">Skills</a>
     <a href="#about">About</a>
@@ -59,7 +59,7 @@
     <div class="hero-terminal reveal" aria-hidden="true">
       <div class="terminal-chrome">
         <span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span>
-        <span class="terminal-title">argus — zsh</span>
+        <span class="terminal-title">blackveil — zsh</span>
       </div>
       <div class="terminal-body" id="terminal-body"></div>
     </div>
@@ -101,6 +101,7 @@
             <li>Python</li><li>SQLite</li><li>JavaScript</li><li>Docker</li><li>GitHub Actions</li>
           </ul>
           <div class="project-card-actions">
+            <a href="#blackveil-case" class="link-arrow">Read the case study</a>
             <a href="https://saeedmowz.github.io/BlackVeil/" target="_blank" rel="noopener" class="link-arrow">
               Live demo <svg width="12" height="12" viewBox="0 0 16 16" fill="none"><path d="M4 12L12 4M12 4H5M12 4V11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
@@ -219,6 +220,22 @@
       </div>
     </div>
   </div>
+</section>
+
+<!-- ================= BLACKVEIL CASE STUDY ================= -->
+<section class="section case-study" id="blackveil-case">
+<div class="section-inner">
+<p class="section-eyebrow reveal">Case Study</p>
+<h2 class="section-title reveal">BlackVeil — Incident Investigation</h2>
+<div class="view-toggle reveal" role="tablist" aria-label="Explanation depth"><button class="toggle-btn is-active" data-view="simple" role="tab" aria-selected="true">Simple</button><button class="toggle-btn" data-view="technical" role="tab" aria-selected="false">Technical</button></div>
+<div class="view-panel reveal" data-view-panel="simple"><p class="view-text">BlackVeil reads security logs, picks out suspicious activity and connects related events into one incident, so you can see what happened in order and check that the stored records haven't been edited.</p></div>
+<div class="view-panel" data-view-panel="technical" hidden><p class="view-text">Events are validated, normalized to UTC and written to a SHA-256 hash-chained SQLite ledger. Observations are sorted by timestamp and ID before the rules run, so arrival order doesn't change results. Signals are grouped by actor into sessions, and each distinct rule adds its weight once.</p></div>
+<div class="evidence-intro reveal"><h3 class="evidence-title">What it looks like running</h3></div>
+<div class="evidence-grid"><figure class="evidence-item reveal"><button class="evidence-shot" data-lightbox="blackveil" data-index="0"><img src="assets/blackveil/dashboard.jpg" alt="BlackVeil overview dashboard" loading="lazy"></button><figcaption><strong>Overview</strong><span>Event volume, rule matches and evidence integrity for the synthetic dataset.</span></figcaption></figure><figure class="evidence-item reveal"><button class="evidence-shot" data-lightbox="blackveil" data-index="1"><img src="assets/blackveil/investigations.png" alt="BlackVeil investigations view" loading="lazy"></button><figcaption><strong>Investigations</strong><span>Correlated incidents with the observations behind each score.</span></figcaption></figure></div>
+<div class="pipeline reveal"><div class="pipeline-step is-open"><div class="pipeline-step-head"><span class="pipeline-index">01</span><span class="pipeline-label">Ingest</span></div><p class="pipeline-detail">JSONL files or a REST endpoint. A bad or conflicting event rolls back the whole batch.</p></div><div class="pipeline-connector"></div><div class="pipeline-step"><div class="pipeline-step-head"><span class="pipeline-index">02</span><span class="pipeline-label">Ledger</span></div><p class="pipeline-detail">Each event is stored in SQLite with a SHA-256 digest chained to the one before it.</p></div><div class="pipeline-connector"></div><div class="pipeline-step"><div class="pipeline-step-head"><span class="pipeline-index">03</span><span class="pipeline-label">Detect</span></div><p class="pipeline-detail">Five rules covering failed sign-in bursts, success after failures, role grants, sensitive reads and large transfers.</p></div><div class="pipeline-connector"></div><div class="pipeline-step"><div class="pipeline-step-head"><span class="pipeline-index">04</span><span class="pipeline-label">Correlate</span></div><p class="pipeline-detail">Signals from one actor are grouped, with a new session after 30 quiet minutes, and scored out of 100 for triage.</p></div><div class="pipeline-connector"></div><div class="pipeline-step"><div class="pipeline-step-head"><span class="pipeline-index">05</span><span class="pipeline-label">Investigate</span></div><p class="pipeline-detail">Replay the incident, search source events and export the evidence as JSON.</p></div></div>
+<div class="prose-block reveal"><h3>Honest limits</h3><p>A portfolio project, not a production SIEM. It has no authentication or TLS and runs for one local operator. The hash chain detects edits, but catching a full rewrite or a truncated tail needs a checkpoint saved somewhere else.</p></div>
+<div class="case-study-cta reveal"><a href="https://saeedmowz.github.io/BlackVeil/" target="_blank" rel="noopener" class="btn btn-primary">Open the live demo</a> <a href="https://github.com/Saeedmowz/BlackVeil" target="_blank" rel="noopener" class="btn btn-ghost">View source</a></div>
+</div>
 </section>
 
 <!-- ================= ARGUS CASE STUDY ================= -->

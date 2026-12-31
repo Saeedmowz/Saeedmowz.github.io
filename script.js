@@ -63,6 +63,7 @@
 const LIGHTBOX_DATA = {
   blackveil: [
     { src: "assets/blackveil/dashboard.jpg", caption: "BlackVeil — incident workbench (synthetic demo)" },
+    { src: "assets/blackveil/investigations.png", caption: "BlackVeil — investigations (synthetic demo)" },
   ],
   argus: [
     { src: "assets/argus/dashboard-demo-alerts.png", caption: "Argus — live dashboard (demo mode)" },
@@ -168,34 +169,29 @@ const revealObserver = new IntersectionObserver(
 );
 revealEls.forEach((el) => revealObserver.observe(el));
 
-// ---------- Simple / Technical toggle ----------
-const toggleBtns = document.querySelectorAll(".toggle-btn");
-const viewPanels = document.querySelectorAll("[data-view-panel]");
-toggleBtns.forEach((btn) => {
-  btn.addEventListener("click", () => {
-    const target = btn.dataset.view;
-    toggleBtns.forEach((b) => {
-      b.classList.toggle("is-active", b === btn);
-      b.setAttribute("aria-selected", b === btn ? "true" : "false");
+// ---------- Simple / Technical toggle and pipeline (per case study) ----------
+document.querySelectorAll(".case-study").forEach((study) => {
+  const btns = study.querySelectorAll(".toggle-btn");
+  btns.forEach((btn) => btn.addEventListener("click", () => {
+    btns.forEach((x) => {
+      x.classList.toggle("is-active", x === btn);
+      x.setAttribute("aria-selected", String(x === btn));
     });
-    viewPanels.forEach((panel) => {
-      panel.hidden = panel.dataset.viewPanel !== target;
+    study.querySelectorAll("[data-view-panel]").forEach((p) => {
+      p.hidden = p.dataset.viewPanel !== btn.dataset.view;
     });
-  });
-});
-
-// ---------- Pipeline accordion ----------
-const pipelineSteps = document.querySelectorAll(".pipeline-step");
-pipelineSteps.forEach((step) => {
-  step.addEventListener("click", () => {
-    const alreadyOpen = step.classList.contains("is-open");
-    pipelineSteps.forEach((s) => s.classList.remove("is-open"));
-    if (!alreadyOpen) step.classList.add("is-open");
-  });
+  }));
+  const steps = study.querySelectorAll(".pipeline-step");
+  steps.forEach((step) => step.addEventListener("click", () => {
+    const open = step.classList.contains("is-open");
+    steps.forEach((x) => x.classList.remove("is-open"));
+    if (!open) step.classList.add("is-open");
+  }));
 });
 
 // ---------- Hero terminal typing effect ----------
 const LINES = [
+  { prompt: "saeed@security", cmd: "python -m blackveil.server", out: "Listening on http://127.0.0.1:8080" },
   { prompt: "saeed@security", cmd: "python -m argus.cli dashboard", out: "Argus dashboard running on :5000" },
   { prompt: "saeed@security", cmd: "pytest tests/ -v", out: "17 passed in 0.06s" },
   { prompt: "saeed@security", cmd: "sentinel headers github.com", out: "Score: 90/100  Grade: A" },
